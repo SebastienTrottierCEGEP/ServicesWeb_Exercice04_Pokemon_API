@@ -1,5 +1,12 @@
-import express, { json } from 'express';
+// ex04/index.js
+// Services Web - Exercice 04 - Pokemon API
+// S. Trottier - Cégep de Victoriaville
+
 import dotenv from 'dotenv';
+dotenv.config();
+
+import express, { json } from 'express';
+
 // Importation du module swagger-ui-express
 import swaggerUi from 'swagger-ui-express';
 // Le fichier qui contient la documentation au format JSON, ajustez selon votre projet
@@ -12,8 +19,9 @@ const swaggerOptions = {
     customSiteTitle: "Demo API"
 };
 
+import pokemonRouter from './src/routes/pokemons.route.js';
+
 const app = express();
-dotenv.config();
 
 // Middleware
 app.use(express.json());
@@ -21,6 +29,8 @@ app.use(express.json());
 // Routes
 // La route à utiliser pour accéder au rendu visuel de la documentation
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument, swaggerOptions));
+
+app.use('/api/pokemons', pokemonRouter);
 
 app.listen(process.env.PORT || 3000, () => {
     console.log(`Le serveur tourne sur le port ${process.env.PORT}`);

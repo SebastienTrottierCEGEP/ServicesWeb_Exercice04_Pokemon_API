@@ -1,0 +1,123 @@
+// Services Web - Exercice 4 - Pokemon API
+// S. Trottier - Cégep de Victoriaville
+import pool from '../config/db.js';
+
+
+/*
+
+CREATE TABLE `pokemon` (
+  `id` int auto_increment,
+  `nom` varchar(64) DEFAULT NULL,
+  `type_primaire` varchar(16) DEFAULT NULL,
+  `type_secondaire` varchar(8) DEFAULT NULL,
+  `pv` int(11) DEFAULT NULL,
+  `attaque` int(11) DEFAULT NULL,
+  `defense` int(11) DEFAULT NULL,
+  primary key (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+*/
+
+// params: 
+//  id: number
+export async function _getPokemonForId(id) {
+
+    const requete = `SELECT nom, type_primaire, type_secondaire, pv, attaque, defense FROM pokemon WHERE id = ?`;
+    const parametres = [id];
+    try {
+        // .execute: requete preparée, protection contre les injections SQL
+        const [resultats] = await pool.execute(requete, parametres);
+        return resultats[0] || null; // Retourne le premier résultat ou null si aucun résultat
+    } catch (erreur) {
+        console.error(`Erreur getPokemonForId(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+//////////////////////////////////////////////////
+// Requetes avec pagination
+
+const POKEMONS_PAR_PAGE = 25;
+
+// returns: int
+export function _numPagesForTotalPokemons(nombreTotalPokemons) {
+    return Math.ceil(nombreTotalPokemons / POKEMONS_PAR_PAGE);
+}
+
+// params:
+//  page: number
+export async function _getPokemons(page) {
+
+    const offset = (page - 1) * POKEMONS_PAR_PAGE;
+    const requete = `SELECT id, nom, type_primaire, type_secondaire, pv, attaque, defense 
+                    FROM pokemon LIMIT ? OFFSET ?`;
+    const parametres = [POKEMONS_PAR_PAGE, offset];
+    try {
+        const [resultats] = await pool.execute(requete, parametres);
+        return resultats;
+    } catch (erreur) {
+        console.error(`Erreur _getPokemons(), code: ${erreur.code} sqlState ${erreur.sqlState} : 
+                       ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+// returns: int
+export async function _getTotalPokemons() {
+    try {
+        const [resultats] = await pool.execute(`SELECT COUNT(*) as total FROM pokemon;`);
+        return resultats[0].total;
+    } catch (erreur) {
+        console.error(`Erreur _getTotalPokemons(), code: ${erreur.code} sqlState ${erreur.sqlState} : 
+                       ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+// params:
+//  page: number
+//  type: string
+export async function _getPokemonsPourType(page, type) {
+
+    const offset = (page - 1) * POKEMONS_PAR_PAGE;
+    let requete = `SELECT id, nom, type_primaire, type_secondaire, pv, attaque, defense 
+                    FROM pokemon WHERE type_primaire = ? LIMIT ? OFFSET ?`;
+    const parametres = [type, POKEMONS_PAR_PAGE, offset];
+    try {
+        const [resultats, stats] = await pool.execute(requete, parametres);
+        return resultats;
+    } catch (erreur) {
+        console.error(`Erreur getPokemons(), code: ${erreur.code} sqlState ${erreur.sqlState} : 
+                       ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+// returns: int
+export async function _getTotalPokemonsPourType(type) {
+    try {
+        const [resultats] = await pool.execute(`SELECT COUNT(*) as total FROM pokemon WHERE type_primaire = ?;`, [type]);
+        return resultats[0].total;
+    } catch (erreur) {
+        console.error(`Erreur _getTotalPokemonsPourType(), code: ${erreur.code} sqlState ${erreur.sqlState} : 
+                       ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+// async function ajoutSalutation(code_langue, langue, message) {
+//     // Ajoute une nouvelle salutation à la liste
+//     // console.log(`Ajout de la salutation : code_langue=${code_langue}, langue=${langue}, message=${message}`);
+//     const requete = `INSERT INTO salutations (code_langue, langue, message) VALUES (?, ?, ?)`;
+//     const valeurs = [code_langue, langue, message];
+//     try {
+//         // .query ou .execute peuvent être utilisés
+//         // .execute est préféré pour les requêtes avec des valeurs à insérer 
+//         //   (protection contre les injections SQL)
+//         const [resultat] = await pool.execute(requete, valeurs);
+//         console.log(`Salutation ajoutée avec succès, ID: ${resultat.insertId}`);
+//     } catch (erreur) {
+//         console.error(`Erreur ajoutSalutation(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
+//         throw erreur;
+//     }
+// };
