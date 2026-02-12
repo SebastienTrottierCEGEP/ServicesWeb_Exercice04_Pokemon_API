@@ -121,3 +121,45 @@ export async function _ajoutPokemon(nom, type_primaire, type_secondaire, pv, att
         throw erreur;
     }
 };
+
+// returns: pokemon modifié ou null si id non trouvé
+export async function _modifiePokemon(id, nom, type_primaire, type_secondaire, pv, attaque, defense) {
+
+    // console.log(`Modification du pokemon : id=${id}, nom=${nom}, type_primaire=${type_primaire}, type_secondaire=${type_secondaire}, pv=${pv}, attaque=${attaque}, defense=${defense}`);
+    //const requete = `INSERT INTO pokemon (nom, type_primaire, type_secondaire, pv, attaque, defense) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+    const requete = `UPDATE pokemon SET nom = ?, type_primaire = ?, type_secondaire = ?, pv = ?, attaque = ?, defense = ? WHERE id = ?`;
+    const valeurs = [nom, type_primaire, type_secondaire, pv, attaque, defense, id];
+    try {
+        // .execute est préféré pour les requêtes avec des valeurs à insérer 
+        //   (protection contre les injections SQL)
+        const [resultat] = await pool.execute(requete, valeurs);
+        if (resultat.affectedRows === 0) {
+            return null; // Aucun pokemon modifié, id non trouvé
+        }
+        return resultat; // Pokemon modifié avec succès
+    } catch (erreur) {
+        console.error(`Erreur _modifiePokemon(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};
+
+export async function _supprimePokemon(id) {
+
+    const requete = `DELETE FROM pokemon WHERE id = ?`;
+    const valeurs = [id];
+    try {
+        // .execute est préféré pour les requêtes avec des valeurs à insérer 
+        //   (protection contre les injections SQL)
+        const [resultat] = await pool.execute(requete, valeurs);
+        if (resultat.affectedRows === 0) {
+            return null; // Aucun pokemon supprimé, id non trouvé
+        } else {
+            console.log(`Pokemon supprimé avec succès`);
+        }
+        // TODO echo Pokemon supprimé
+        return resultat; // Pokemon supprimé avec succès
+    } catch (erreur) {
+        console.error(`Erreur _supprimePokemon(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};

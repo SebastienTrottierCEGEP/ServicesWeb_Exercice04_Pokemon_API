@@ -7,7 +7,9 @@ import { _getPokemonForId,
          _getTotalPokemons,
          _getTotalPokemonsPourType,
          _numPagesForTotalPokemons,
-         _ajoutPokemon } from '../models/pokemons.model.js';
+         _ajoutPokemon,
+         _modifiePokemon,
+         _supprimePokemon } from '../models/pokemons.model.js';
 
 
 export const getPokemonForId = async (req, res) => {
@@ -43,27 +45,6 @@ export const getPokemons = async (req, res) => {
     }
 };
 
-// export const _getSalutationsPourLangue = async (req, res) => {
-//     // Logique pour obtenir la liste des salutations pour une langue spécifique
-//     // Validation: param "code_de_langue" doit être fourni
-//     // Attention: req.params et non pas req.query (car c'est un paramètre de route dynamique et non pas de requête) 
-//     const code_langue = req.params.code_de_langue;
-    
-//     // Validation: valeur de param "code_de_langue" doit être valide
-//     if( !['fr', 'en', 'es', 'de'].includes(code_langue)) {
-//         return res.status(400).send('"code_de_langue" fourni est invalide');
-//     }
-//     try {
-//         const salutationsFiltrees = await getSalutationsPourLangue(code_langue);
-//         if (salutationsFiltrees.length === 0) {
-//             return res.status(404).send('Aucune salutation trouvée pour cette langue');
-//         }
-//         res.json(salutationsFiltrees);
-//     } catch (erreur) {
-//         res.status(500).send('Erreur serveur');
-//     }
-// };
-
 export const ajoutPokemon = async (req, res) => {
     // Logique pour créer un produit
     // L'intergiciel (middleware) express.json() a déjà parsé le JSON dans le corps de la requête 
@@ -77,6 +58,40 @@ export const ajoutPokemon = async (req, res) => {
        await _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense);
        // TODO echo pokemon
         res.status(201).send('Pokemon créé avec succès');
+    } catch (erreur) {
+        res.status(500).send('Erreur serveur');
+    }
+};
+
+export const modifiePokemon = async (req, res) => {
+    const id = req.params.id;
+    const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
+    if (nom == null || type_primaire == null || type_secondaire == null || pv == null || attaque == null || defense == null) {
+        return res.status(400).send('Données incomplètes');
+    }
+    try {
+        const resultat = await _modifiePokemon(id, nom, type_primaire, type_secondaire, pv, attaque, defense);
+        // TODO resultat echo pokemon et 404
+        if ( ! resultat) {
+            return res.status(404).send('Pokemon non trouvé');
+        }
+        res.send('Pokemon modifié avec succès');
+
+    } catch (erreur) {
+        res.status(500).send('Erreur serveur');
+    }
+};
+
+export const supprimePokemon = async (req, res) => {
+    const id = req.params.id;
+    try {
+        // TODO echo pokemon et 404
+        const resultat = await _supprimePokemon(id);
+        if ( ! resultat) {
+            return res.status(404).send('Pokemon non trouvé');
+        }
+        // TODO echo pokemon
+        res.send('Pokemon supprimé avec succès');
     } catch (erreur) {
         res.status(500).send('Erreur serveur');
     }

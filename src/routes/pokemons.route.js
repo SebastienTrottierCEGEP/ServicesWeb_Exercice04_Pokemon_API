@@ -3,7 +3,9 @@
 
 import { getPokemons,
          getPokemonForId,
-         ajoutPokemon } from '../controllers/pokemons.controller.js';
+         ajoutPokemon,
+         modifiePokemon,
+         supprimePokemon } from '../controllers/pokemons.controller.js';
 
 // Nous avons besoin d'importer le module express pour utiliser la classe Router
 import express from 'express';
@@ -18,7 +20,15 @@ router.get('/liste', getPokemons);
 //    pour éviter les conflits de routage
 router.get('/:id', getPokemonForId);
 
+// Ajout d'un pokemon
 router.post('/', ajoutPokemon);
+
+// Modification d'un pokemon
+router.put('/:id', modifiePokemon);
+
+// Suppression d'un pokemon
+router.delete('/:id', supprimePokemon);
+
 
 // IMPORTANT: On exporte le router pour pouvoir l'utiliser dans index.js
 // Cet objet peut être utilisé comme un middleware
