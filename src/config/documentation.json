@@ -1,7 +1,7 @@
 {
     "openapi": "3.1.0",
     "info":{
-        "title": "Démo API",
+        "title": "Exercice  04 - Pokemon API",
         "version": "1.0.0"
     },
     "servers": [
@@ -15,58 +15,57 @@
         }
     ],
     "paths": {
-        "/api": {
+    
+        "/api/pokemons/{id}": {
+
             "get": {
-                "summary": "Message de bienvenue",
-                "tags": ["Accueil"],
-                "responses": {
-                    "200": {
-                        "description": "Retourne un message de bienvenue",
-                        "content": {
-                            "text/html": {
-                                "example": "<h1>Mon premier serveur web sur express !</h1>"
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/salutations": {
-            "get": {
-                "summary": "Récupérer une salutation aléatoire",
-                "tags": ["Salutations"],
-                "description": "Récupérer une salutation aléatoire en fonction de la langue d'un code de langue",
+                "summary": "Afficher un pokemon selon son id",
+                "tags": ["Pokemons"],
+                "description": "Récupérer un pokemon en fonction de son id",
                 "parameters": [
                     {
-                        "in": "query",
-                        "name": "langue",
-                        "description": "Code souhaité de langue de la salutation. Seulement les codes présent par défaut sont énumérés, d'autres peuvent être présents.",
+                        "in": "path",
+                        "name": "id",
+                        "description": "Id du pokemon",
+                        "required": true,
                         "schema": {
-                            "type": "string",
-                            "enum": [ "fr", "en", "es", "de" ]
-                        },
-                        "required": false
+                            "type": "integer",
+                            "format": "int32",
+                            "example" : 1
+                        }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "Salutation aléatoire récupérée avec succès",
+                        "description": "Succès avec la route /api/pokemons/{id}",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "code_langue": {
+                                        "nom": {
                                             "type": "string",
-                                            "example": "fr"
+                                            "example": "Bulbasaur"
                                         },
-                                        "langue": {
+                                        "type_primaire": {
                                             "type": "string",
-                                            "example": "Français"
+                                            "example": "Grass"
                                         },
-                                        "message": {
+                                        "type_secondaire": {
                                             "type": "string",
-                                            "example": "Bonjour le monde"
+                                            "example": "Poison"
+                                        },
+                                        "pv": {
+                                            "type": "integer",
+                                            "example": 45
+                                        },
+                                        "attaque": {
+                                            "type": "integer",
+                                            "example": 49
+                                        },
+                                        "defense": {
+                                            "type": "integer",
+                                            "example": 49
                                         }
                                     }
                                 }
@@ -74,15 +73,192 @@
                         }
                     },
                     "404" : {
-                        "description": "Code de langue non trouvé",
+                        "description": "Le pokemon n'est pas trouvé",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Pokemon introuvable avec l'id 1245"
+                                        }
+                                    }
+                                }   
+                            }
+                        }
+                    },
+                    "500" : {
+                        "description": "Erreur lors de la requête SQL",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Echec lors de la récupération du pokemon avec l'id 1245"
+                                        }
+                                    }
+                                }   
+                            }
+                        }
+                    }
+                }
+            },
+
+            "put": {
+                "summary": "Modifier un pokemon selon son id",
+                "tags": ["Pokemons"],
+                "description": "Mettre à jour les informations d'un pokemon en fonction de son id",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "description": "Id du pokemon à mettre à jour",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "example" : 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nom": {
+                                        "type": "string",
+                                        "example": "Bulbasaur"
+                                    },
+                                    "type_primaire": {        
+                                        "type": "string",
+                                        "example": "Grass"
+                                    },
+                                    "type_secondaire": {
+                                        "type": "string",
+                                        "example": "Poison"
+                                    },
+                                    "pv": {
+                                        "type": "integer",
+                                        "example": 45
+                                    },
+                                    "attaque": {
+                                        "type": "integer",
+                                        "example": 49
+                                    },
+                                    "defense": {
+                                        "type": "integer",
+                                        "example": 49
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses" : {
+                    "200": {
+                        "description" :  "Pokemon modifié avec succès",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
                                         "message": {
                                             "type": "string",
-                                            "example": "Erreur, le code de langue [fr] n'existe pas"
+                                            "example": "Le pokemon id 1 a été modifié avec succès"
+                                        },
+                                        "pokemon": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nom": {
+                                                    "type": "string",
+                                                    "example": "Bulbasaur"
+                                                },
+                                                "type_primaire": {        
+                                                    "type": "string",
+                                                    "example": "Grass"
+                                                },
+                                                "type_secondaire": {
+                                                    "type": "string",
+                                                    "example": "Poison"
+                                                },
+                                                "pv": {
+                                                    "type": "integer",
+                                                    "example": 45
+                                                },
+                                                "attaque": {
+                                                    "type": "integer",
+                                                    "example": 49
+                                                },
+                                                "defense": {
+                                                    "type": "integer",
+                                                    "example": 49
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400" : {
+                        "description" :  "Le format du JSON dans le corps de la requête est invalide",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Le format des données est invalide"
+                                        },
+                                        "champ_manquant": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "example": "pv"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404" : {
+                        "description": "Le id n'existe pas dans la base de données",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Le pokemon id [id] n'existe pas dans la base de données"
+                                        }
+                                    }
+                                }   
+                            }
+                        }
+                    },
+                    "500" : {
+                        "description" :  "Il y a eu une erreur lors de la requête SQL",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Echec lors de la modification du pokemon Bulbasaur"
                                         }
                                     }
                                 }
@@ -91,127 +267,67 @@
                     }
                 }
             },
-            "post": {
-                "summary": "Ajouter une salutation",
-                "tags": ["Salutations"],
-                "description": "Ajouter une salutation en fournissant un code de langue, la langue et un message",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "code_langue": {
-                                        "type": "string",
-                                        "example": "fr"
-                                    },
-                                    "langue": {
-                                        "type": "string",
-                                        "example": "Français"
-                                    },
-                                    "message": {
-                                        "type": "string",
-                                        "example": "La nouvelle salutation"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Salutation ajoutée avec succésses",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Salutation ajoutée"
-                                        },
-                                        "salutation": {
-                                            "type": "string",
-                                            "example": "La nouvelle salutation"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Erreur de paramètres manquants",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Erreur, les paramètres code_langue, langue et message sont obligatoires"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "500" : {
-                        "description": "Erreur serveur",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "example": "Echec lors de l'ajout de la salutation."
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/salutations/{id}": {
-            "get": {
-                "summary": "Récupérer une salutation",
-                "tags": ["Salutations"],
-                "description": "Récupérer une salutation en fonction de son id",
+            "delete": {
+                "summary": "Supprimer un pokemon selon son id",
+                "tags": ["Pokemons"],
+                "description": "Supprimer un pokemon de la base de données en fonction de son id",
                 "parameters": [
                     {
                         "in": "path",
                         "name": "id",
-                        "description": "Id de la salutation",
+                        "description": "Id du pokemon à supprimer",
                         "required": true,
                         "schema": {
                             "type": "integer",
                             "format": "int32",
-                            "exemple" : "1"
+                            "example" : 1
                         }
                     }
                 ],
-                "responses": {
-                    "200": {
-                        "description": "Salutation retrouvée avec succes",
-                        "content": {
-                            "application/json": {
-                                "schema": {
+                "responses" : {
+                    "200" : {
+                        "description" :  "Le pokemon id [id] a été supprimé avec succès",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
                                     "type": "object",
                                     "properties": {
-                                        "code_langue": {
-                                            "type": "string",
-                                            "example": "fr"
-                                        },
-                                        "langue": {
-                                            "type": "string",
-                                            "example": "Français"
-                                        },
                                         "message": {
                                             "type": "string",
-                                            "example": "Bonjour le monde"
+                                            "example": "Le pokemon id 1 a été supprimé avec succès"
+                                        },
+                                        "pokemon": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nom": {
+                                                    "type": "string",
+                                                    "example": "Bulbasaur"
+                                                },
+                                                "type_primaire": {        
+                                                    "type": "string",
+                                                    "example": "Grass"
+                                                },
+                                                "type_secondaire": {
+                                                    "type": "string",
+                                                    "example": "Poison"
+                                                },
+                                                "pv": {
+                                                    "type": "integer",
+                                                    "example": 45
+                                                },
+                                                "attaque": {
+                                                    "type": "integer",
+                                                    "example": 49
+                                                },
+                                                "defense": {
+                                                    "type": "integer",
+                                                    "example": 49
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -219,15 +335,141 @@
                         }
                     },
                     "404" : {
-                        "description": "Salutation non rencontrée",
+                        "description": "Le id n'existe pas dans la base de données",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
-                                        "message": {
+                                        "erreur": {
                                             "type": "string",
-                                            "example": "Erreur, la salutation [id] n'existe pas"
+                                            "example": "Le pokemon id [id] n'existe pas dans la base de données"
+                                        }
+                                    }
+                                }   
+                            }
+                        }
+                    },
+                    "500" : {
+                        "description" :  "Il y a eu une erreur lors de la requête SQL",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": 	"Echec lors de la suppression du pokemon Bulbasaur"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+        },
+    
+      "/api/pokemons/liste": {
+            "get": {
+                "summary": "Afficher la liste des pokemons",
+                "tags": ["Pokemons"],
+                "description": "Récupérer la liste des pokemons avec pagination et filtrage par type",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "page",
+                        "description": "Numéro de la page à récupérer",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "example" : 1
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "type",
+                        "description": "Filtrer les pokemons par type",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example" : "Grass"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès avec la route /api/pokemons/liste?page=2&type=grass",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pokemons": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "nom": {
+                                                        "type": "string",
+                                                        "example": "Bulbasaur"
+                                                    },
+                                                    "type_primaire": {
+                                                        "type": "string",
+                                                        "example": "Grass"
+                                                    },
+                                                    "type_secondaire": {
+                                                        "type": "string",
+                                                        "example": "Poison"
+                                                    },
+                                                    "pv": {
+                                                        "type": "integer",
+                                                        "example": 45
+                                                    },
+                                                    "attaque": {
+                                                        "type": "integer",
+                                                        "example": 49
+                                                    },
+                                                    "defense": {
+                                                        "type": "integer",
+                                                        "example": 49
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "type": {
+                                            "type": "string",
+                                            "example": "Grass"
+                                        },
+                                        "nombrePokemonTotal": {
+                                            "type": "integer",
+                                            "example": 94
+                                        },
+                                        "page": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "totalPage": {
+                                            "type": "integer",
+                                            "example": 4
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500" : {
+                        "description": "Erreur lors de la requête SQL",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Echec lors de la récupération de la liste des pokemons"
                                         }
                                     }
                                 }   
@@ -236,6 +478,140 @@
                     }
                 }
             }
+        },
+
+        "/api/pokemons/": {
+            "post": {
+                "summary": "Ajouter un pokemon",
+                "tags": ["Pokemons"],
+                "description": "Ajouter un nouveau pokemon à la base de données",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Le pokemon Bulbasaur a été ajouté avec succès"
+                                    },
+                                    "pokemon": {
+                                        "type": "object",
+                                        "properties": {
+                                            "nom": {
+                                                "type": "string",
+                                                "example": "Bulbasaur"
+                                            },
+                                            "type_primaire": {
+                                                "type": "string",
+                                                "example": "Grass"
+                                            },
+                                            "type_secondaire": {
+                                                "type": "string",
+                                                "example": "Poison"
+                                            },
+                                            "pv": {
+                                                "type": "integer",
+                                                "example": 45
+                                            },
+                                            "attaque": {
+                                                "type": "integer",
+                                                "example": 49
+                                            },
+                                            "defense": {
+                                                "type": "integer",
+                                                "example": 49
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses" : {
+                    "201" : {
+                        "description" :  "Pokemon ajouté avec succès",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "nom": {
+                                            "type": "string",
+                                            "example": "Bulbasaur"
+                                        },
+                                        "type_primaire": {
+                                            "type": "string",
+                                            "example": "Grass"
+                                        },
+                                        "type_secondaire": {
+                                            "type": "string",
+                                            "example": "Poison"
+                                        },
+                                        "pv": {
+                                            "type": "integer",
+                                            "example": 45
+                                        },
+                                        "attaque": {
+                                            "type": "integer",
+                                            "example": 49
+                                        },
+                                        "defense": {
+                                            "type": "integer",
+                                            "example": 49
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400" : {
+                        "description" :  "Le format du JSON dans le corps de la requête est invalide",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Le format des données est invalide"
+                                        },
+                                        "champ_manquant": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "example": "pv"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500" : {
+                        "description" :  "Il y a eu une erreur lors de la requête SQL",
+                        "content" : {
+                            "application/json" : {
+                                "schema" : {
+                                    "type": "object",
+                                    "properties": {
+                                        "erreur": {
+                                            "type": "string",
+                                            "example": "Echec lors de la création du pokemon Bulbasaur"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
         }
+
+
+
     }
 }
