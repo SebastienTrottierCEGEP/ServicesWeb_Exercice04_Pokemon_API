@@ -105,19 +105,19 @@ export async function _getTotalPokemonsPourType(type) {
     }
 };
 
-// async function ajoutSalutation(code_langue, langue, message) {
-//     // Ajoute une nouvelle salutation à la liste
-//     // console.log(`Ajout de la salutation : code_langue=${code_langue}, langue=${langue}, message=${message}`);
-//     const requete = `INSERT INTO salutations (code_langue, langue, message) VALUES (?, ?, ?)`;
-//     const valeurs = [code_langue, langue, message];
-//     try {
-//         // .query ou .execute peuvent être utilisés
-//         // .execute est préféré pour les requêtes avec des valeurs à insérer 
-//         //   (protection contre les injections SQL)
-//         const [resultat] = await pool.execute(requete, valeurs);
-//         console.log(`Salutation ajoutée avec succès, ID: ${resultat.insertId}`);
-//     } catch (erreur) {
-//         console.error(`Erreur ajoutSalutation(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
-//         throw erreur;
-//     }
-// };
+export async function _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense) {
+    // Ajoute un nouveau pokemon à la liste
+    // console.log(`Ajout du pokemon : nom=${nom}, type_primaire=${type_primaire}, type_secondaire=${type_secondaire}, pv=${pv}, attaque=${attaque}, defense=${defense}`);
+    const requete = `INSERT INTO pokemon (nom, type_primaire, type_secondaire, pv, attaque, defense) VALUES (?, ?, ?, ?, ?, ?)`;
+    const valeurs = [nom, type_primaire, type_secondaire, pv, attaque, defense];
+    try {
+        // .query ou .execute peuvent être utilisés
+        // .execute est préféré pour les requêtes avec des valeurs à insérer 
+        //   (protection contre les injections SQL)
+        const [resultat] = await pool.execute(requete, valeurs);
+        console.log(`Pokemon ajouté avec succès, ID: ${resultat.insertId}`);
+    } catch (erreur) {
+        console.error(`Erreur _ajoutPokemon(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
+        throw erreur;
+    }
+};

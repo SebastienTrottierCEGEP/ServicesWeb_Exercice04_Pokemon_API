@@ -6,7 +6,8 @@ import { _getPokemonForId,
          _getPokemonsPourType,
          _getTotalPokemons,
          _getTotalPokemonsPourType,
-         _numPagesForTotalPokemons } from '../models/pokemons.model.js';
+         _numPagesForTotalPokemons,
+         _ajoutPokemon } from '../models/pokemons.model.js';
 
 
 export const getPokemonForId = async (req, res) => {
@@ -63,21 +64,20 @@ export const getPokemons = async (req, res) => {
 //     }
 // };
 
-// export const _createSalutation = async (req, res) => {
-//     // Logique pour créer un produit
-//     // L'intergiciel (middleware) express.json() a déjà parsé le JSON dans le corps de la requête 
-//     //  et créé un objet JavaScript req.body avec les données comme propriétés
-//     const { code_langue, langue, message } = req.body;
-//     // Validation de la présence des données requises
-//     if (code_langue == null || langue == null || message == null) {
-//         return res.status(400).send('Données de salutation incomplètes');
-//     }
-//     try {
-//        await ajoutSalutation(code_langue, 
-//                             langue,
-//                             message);
-//         res.status(201).send('Salutation créée avec succès');
-//     } catch (erreur) {
-//         res.status(500).send('Erreur serveur');
-//     }
-// };
+export const ajoutPokemon = async (req, res) => {
+    // Logique pour créer un produit
+    // L'intergiciel (middleware) express.json() a déjà parsé le JSON dans le corps de la requête 
+    //  et créé un objet JavaScript req.body avec les données comme propriétés
+    const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
+    // Validation de la présence des données requises
+    if (nom == null || type_primaire == null || type_secondaire == null || pv == null || attaque == null || defense == null) {
+        return res.status(400).send('Données incomplètes');
+    }
+    try {
+       await _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense);
+       // TODO echo pokemon
+        res.status(201).send('Pokemon créé avec succès');
+    } catch (erreur) {
+        res.status(500).send('Erreur serveur');
+    }
+};

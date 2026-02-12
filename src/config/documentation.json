@@ -492,38 +492,29 @@
                             "schema": {
                                 "type": "object",
                                 "properties": {
-                                    "message": {
+                                    "nom": {
                                         "type": "string",
-                                        "example": "Le pokemon Bulbasaur a été ajouté avec succès"
+                                        "example": "Bulbasaur"
                                     },
-                                    "pokemon": {
-                                        "type": "object",
-                                        "properties": {
-                                            "nom": {
-                                                "type": "string",
-                                                "example": "Bulbasaur"
-                                            },
-                                            "type_primaire": {
-                                                "type": "string",
-                                                "example": "Grass"
-                                            },
-                                            "type_secondaire": {
-                                                "type": "string",
-                                                "example": "Poison"
-                                            },
-                                            "pv": {
-                                                "type": "integer",
-                                                "example": 45
-                                            },
-                                            "attaque": {
-                                                "type": "integer",
-                                                "example": 49
-                                            },
-                                            "defense": {
-                                                "type": "integer",
-                                                "example": 49
-                                            }
-                                        }
+                                    "type_primaire": {
+                                        "type": "string",
+                                        "example": "Grass"
+                                    },
+                                    "type_secondaire": {
+                                        "type": "string",
+                                        "example": "Poison"
+                                    },
+                                    "pv": {
+                                        "type": "integer",
+                                        "example": 45
+                                    },
+                                    "attaque": {
+                                        "type": "integer",
+                                        "example": 49
+                                    },
+                                    "defense": {
+                                        "type": "integer",
+                                        "example": 49
                                     }
                                 }
                             }
