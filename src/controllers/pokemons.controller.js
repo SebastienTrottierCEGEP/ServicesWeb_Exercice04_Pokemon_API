@@ -11,16 +11,32 @@ import { _getPokemonForId,
          _modifiePokemon,
          _supprimePokemon } from '../models/pokemons.model.js';
 
+// Return: champs manquants (tableau de string) - vide si valide
+// NOTE on pourrait aussi faire une validation plus poussée 
+//  (ex: types de données, valeurs valides pour les types, etc.)
+const validePokemonSoumis = (req) => {
+    // L'intergiciel (middleware) express.json() a déjà parsé le JSON dans le corps de la requête 
+    //  et créé un objet JavaScript req.body avec les données comme propriétés
+    const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
+    let champsManquants = [];
+    if (nom == null) champsManquants.push("nom");
+    if (type_primaire == null) champsManquants.push("type_primaire");
+    if (type_secondaire == null) champsManquants.push("type_secondaire");
+    if (pv == null) champsManquants.push("pv");
+    if (attaque == null) champsManquants.push("attaque");
+    if (defense == null) champsManquants.push("defense");
+    return champsManquants;
+};
 
 export const getPokemonForId = async (req, res) => {
      try {
         const pokemon = await _getPokemonForId(req.params.id);
         if (!pokemon) {
-            return res.status(404).send('Pokemon non trouvé');
+            return res.status(404).json({"erreur": `Pokemon introuvable avec l'id ${req.params.id}`});
         }
         res.json(pokemon);
     } catch (erreur) {
-        res.status(500).send('Erreur serveur');
+        res.status(500).json({"erreur": `Erreur serveur ${erreur.message}`});
     }
 }
 
@@ -41,44 +57,58 @@ export const getPokemons = async (req, res) => {
                            "totalPages": _numPagesForTotalPokemons(numTotalPokemons)};   
         res.json(resultats);
     } catch (erreur) {
-        res.status(500).send(`Erreur serveur ${erreur.message}`);
+        res.status(500).json({"erreur": `Echec lors de la récupération de la liste des pokemons - ${erreur.message}`});
     }
 };
 
 export const ajoutPokemon = async (req, res) => {
     // Logique pour créer un produit
+
+    // Validation de la présence des données requises
+    let champsManquants = validePokemonSoumis(req);
+    if(champsManquants.length > 0) { 
+        return res.status(400).json({"erreur": 'Le format des données est invalide',
+                                     "champs_manquants": champsManquants});
+    }
+
     // L'intergiciel (middleware) express.json() a déjà parsé le JSON dans le corps de la requête 
     //  et créé un objet JavaScript req.body avec les données comme propriétés
     const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
-    // Validation de la présence des données requises
-    if (nom == null || type_primaire == null || type_secondaire == null || pv == null || attaque == null || defense == null) {
-        return res.status(400).send('Données incomplètes');
-    }
+
     try {
-       await _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense);
-       // TODO echo pokemon
-        res.status(201).send('Pokemon créé avec succès');
+        const id = await _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense);
+        // On va chercher le pokemon tout juste créé dans la bd pour le retourner dans la réponse
+        // (pas optimal car cela fait une requête supplémentaire à la db, mais c'est plus simple que de construire un objet pokemon 
+        //   à partir des données d'entrée et de l'id généré)
+        const pokemon = await _getPokemonForId(id);
+        res.status(201).json(pokemon);
     } catch (erreur) {
-        res.status(500).send('Erreur serveur');
+        res.status(500).json({"erreur": `Echec lors de la création du pokemon ${nom} - ${erreur.message}`});
     }
 };
 
 export const modifiePokemon = async (req, res) => {
+
     const id = req.params.id;
-    const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
-    if (nom == null || type_primaire == null || type_secondaire == null || pv == null || attaque == null || defense == null) {
-        return res.status(400).send('Données incomplètes');
+
+    // Validation de la présence des données requises
+    let champsManquants = validePokemonSoumis(req);
+    if(champsManquants.length > 0) { 
+        return res.status(400).json({"erreur": 'Le format des données est invalide',
+                                     "champs_manquants": champsManquants});
     }
+
+    const { nom, type_primaire, type_secondaire, pv, attaque, defense } = req.body;
+    
     try {
         const resultat = await _modifiePokemon(id, nom, type_primaire, type_secondaire, pv, attaque, defense);
-        // TODO resultat echo pokemon et 404
         if ( ! resultat) {
-            return res.status(404).send('Pokemon non trouvé');
+            return res.status(404).json({"erreur": `Le pokemon id ${id} n'existe pas dans la base de données`});
         }
-        res.send('Pokemon modifié avec succès');
+        res.json({"message": `Le pokemon id ${id} a été modifié avec succès`});
 
     } catch (erreur) {
-        res.status(500).send('Erreur serveur');
+        res.status(500).json({"erreur": `Echec lors de la modification du pokemon ${nom} - ${erreur.message}`});
     }
 };
 
@@ -88,10 +118,9 @@ export const supprimePokemon = async (req, res) => {
         // TODO echo pokemon et 404
         const resultat = await _supprimePokemon(id);
         if ( ! resultat) {
-            return res.status(404).send('Pokemon non trouvé');
+            return res.status(404).json({"erreur": `Le pokemonid ${id} n'existe pas dans la base de données`});
         }
-        // TODO echo pokemon
-        res.send('Pokemon supprimé avec succès');
+        res.json({"message": `Le pokemon id ${id} a été supprimé avec succès`});
     } catch (erreur) {
         res.status(500).send('Erreur serveur');
     }

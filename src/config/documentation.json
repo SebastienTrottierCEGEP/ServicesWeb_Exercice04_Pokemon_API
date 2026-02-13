@@ -43,6 +43,10 @@
                                 "schema": {
                                     "type": "object",
                                     "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
                                         "nom": {
                                             "type": "string",
                                             "example": "Bulbasaur"
@@ -171,39 +175,6 @@
                                         "message": {
                                             "type": "string",
                                             "example": "Le pokemon id 1 a été modifié avec succès"
-                                        },
-                                        "pokemon": {
-                                            "type": "object",
-                                            "properties": {
-                                                "id": {
-                                                    "type": "integer",
-                                                    "example": 1
-                                                },
-                                                "nom": {
-                                                    "type": "string",
-                                                    "example": "Bulbasaur"
-                                                },
-                                                "type_primaire": {        
-                                                    "type": "string",
-                                                    "example": "Grass"
-                                                },
-                                                "type_secondaire": {
-                                                    "type": "string",
-                                                    "example": "Poison"
-                                                },
-                                                "pv": {
-                                                    "type": "integer",
-                                                    "example": 45
-                                                },
-                                                "attaque": {
-                                                    "type": "integer",
-                                                    "example": 49
-                                                },
-                                                "defense": {
-                                                    "type": "integer",
-                                                    "example": 49
-                                                }
-                                            }
                                         }
                                     }
                                 }
@@ -295,39 +266,6 @@
                                         "message": {
                                             "type": "string",
                                             "example": "Le pokemon id 1 a été supprimé avec succès"
-                                        },
-                                        "pokemon": {
-                                            "type": "object",
-                                            "properties": {
-                                                "id": {
-                                                    "type": "integer",
-                                                    "example": 1
-                                                },
-                                                "nom": {
-                                                    "type": "string",
-                                                    "example": "Bulbasaur"
-                                                },
-                                                "type_primaire": {        
-                                                    "type": "string",
-                                                    "example": "Grass"
-                                                },
-                                                "type_secondaire": {
-                                                    "type": "string",
-                                                    "example": "Poison"
-                                                },
-                                                "pv": {
-                                                    "type": "integer",
-                                                    "example": 45
-                                                },
-                                                "attaque": {
-                                                    "type": "integer",
-                                                    "example": 49
-                                                },
-                                                "defense": {
-                                                    "type": "integer",
-                                                    "example": 49
-                                                }
-                                            }
                                         }
                                     }
                                 }
@@ -412,6 +350,10 @@
                                             "items": {
                                                 "type": "object",
                                                 "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
                                                     "nom": {
                                                         "type": "string",
                                                         "example": "Bulbasaur"
@@ -529,6 +471,10 @@
                                 "schema" : {
                                     "type": "object",
                                     "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
                                         "nom": {
                                             "type": "string",
                                             "example": "Bulbasaur"

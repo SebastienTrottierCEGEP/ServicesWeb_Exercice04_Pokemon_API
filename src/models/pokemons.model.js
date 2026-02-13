@@ -22,7 +22,7 @@ CREATE TABLE `pokemon` (
 //  id: number
 export async function _getPokemonForId(id) {
 
-    const requete = `SELECT nom, type_primaire, type_secondaire, pv, attaque, defense FROM pokemon WHERE id = ?`;
+    const requete = `SELECT id, nom, type_primaire, type_secondaire, pv, attaque, defense FROM pokemon WHERE id = ?`;
     const parametres = [id];
     try {
         // .execute: requete preparée, protection contre les injections SQL
@@ -105,6 +105,7 @@ export async function _getTotalPokemonsPourType(type) {
     }
 };
 
+// returns: id pokemon créé
 export async function _ajoutPokemon(nom, type_primaire, type_secondaire, pv, attaque, defense) {
     // Ajoute un nouveau pokemon à la liste
     // console.log(`Ajout du pokemon : nom=${nom}, type_primaire=${type_primaire}, type_secondaire=${type_secondaire}, pv=${pv}, attaque=${attaque}, defense=${defense}`);
@@ -115,7 +116,8 @@ export async function _ajoutPokemon(nom, type_primaire, type_secondaire, pv, att
         // .execute est préféré pour les requêtes avec des valeurs à insérer 
         //   (protection contre les injections SQL)
         const [resultat] = await pool.execute(requete, valeurs);
-        console.log(`Pokemon ajouté avec succès, ID: ${resultat.insertId}`);
+        // console.log(`Pokemon ajouté avec succès, ID: ${resultat.insertId}`);
+        return resultat.insertId;
     } catch (erreur) {
         console.error(`Erreur _ajoutPokemon(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
         throw erreur;
@@ -143,6 +145,7 @@ export async function _modifiePokemon(id, nom, type_primaire, type_secondaire, p
     }
 };
 
+// returns: true si pokemon supprimé, false si id non trouvé
 export async function _supprimePokemon(id) {
 
     const requete = `DELETE FROM pokemon WHERE id = ?`;
@@ -151,13 +154,7 @@ export async function _supprimePokemon(id) {
         // .execute est préféré pour les requêtes avec des valeurs à insérer 
         //   (protection contre les injections SQL)
         const [resultat] = await pool.execute(requete, valeurs);
-        if (resultat.affectedRows === 0) {
-            return null; // Aucun pokemon supprimé, id non trouvé
-        } else {
-            console.log(`Pokemon supprimé avec succès`);
-        }
-        // TODO echo Pokemon supprimé
-        return resultat; // Pokemon supprimé avec succès
+        return (resultat.affectedRows != 0);
     } catch (erreur) {
         console.error(`Erreur _supprimePokemon(), code: ${erreur.code} sqlState ${erreur.sqlState} : ${erreur.sqlMessage}`);
         throw erreur;
