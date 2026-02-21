@@ -1,0 +1,969 @@
+{
+	"info": {
+		"_postman_id": "ed5d5c87-df7a-415c-ac06-f6c28e390056",
+		"name": "ex04 - Pokemon API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_uid": "51556889-ed5d5c87-df7a-415c-ac06-f6c28e390056"
+	},
+	"item": [
+		{
+			"name": "api",
+			"item": [
+				{
+					"name": "pokemons",
+					"item": [
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "Afficher un pokemon selon son id",
+									"id": "6ff8ac73-1ce0-4545-a03b-cba1fafcf3f5",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "1",
+													"description": "Id du pokemon"
+												}
+											]
+										},
+										"description": "Récupérer un pokemon en fonction de son id"
+									},
+									"response": [
+										{
+											"id": "6eb2ad77-2a53-4720-8469-c2d4842d8be4",
+											"name": "Succès avec la route /api/pokemons/{id}",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"id\": 1,\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}"
+										},
+										{
+											"id": "5f486def-b609-41dc-91ca-e3bf9984242e",
+											"name": "Le pokemon n'est pas trouvé",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Pokemon introuvable avec l'id 1245\"\n}"
+										},
+										{
+											"id": "ed81bd05-ef33-4fd7-b12b-c6198c055be5",
+											"name": "Erreur lors de la requête SQL",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Echec lors de la récupération du pokemon avec l'id 1245\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Modifier un pokemon selon son id",
+									"id": "50079428-b2af-4a96-a18d-b8ec07e4b949",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "1",
+													"description": "Id du pokemon à mettre à jour"
+												}
+											]
+										},
+										"description": "Mettre à jour les informations d'un pokemon en fonction de son id"
+									},
+									"response": [
+										{
+											"id": "8abc07de-b114-413e-9e07-7d8cf1630bbf",
+											"name": "Pokemon modifié avec succès",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à mettre à jour"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"message\": \"Le pokemon id 1 a été modifié avec succès\"\n}"
+										},
+										{
+											"id": "365f79bc-5323-43e8-8168-eee821e74681",
+											"name": "Le format du JSON dans le corps de la requête est invalide",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à mettre à jour"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Le format des données est invalide\",\n  \"champ_manquant\": [\n    \"pv\",\n    \"pv\"\n  ]\n}"
+										},
+										{
+											"id": "36a4b9cf-6e6b-4e53-bd69-2d664cb6042e",
+											"name": "Le id n'existe pas dans la base de données",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à mettre à jour"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Le pokemon id [id] n'existe pas dans la base de données\"\n}"
+										},
+										{
+											"id": "4065112e-2c89-4d76-9433-539b5442b022",
+											"name": "Il y a eu une erreur lors de la requête SQL",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à mettre à jour"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Echec lors de la modification du pokemon Bulbasaur\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Supprimer un pokemon selon son id",
+									"id": "e7d5ea0c-5ef0-4718-b068-6964390058bb",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/:id",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "1",
+													"description": "Id du pokemon à supprimer"
+												}
+											]
+										},
+										"description": "Supprimer un pokemon de la base de données en fonction de son id"
+									},
+									"response": [
+										{
+											"id": "c18daf6c-1f7a-43f5-856b-5e2b85c640ac",
+											"name": "Le pokemon id [id] a été supprimé avec succès",
+											"originalRequest": {
+												"method": "DELETE",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à supprimer"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"message\": \"Le pokemon id 1 a été supprimé avec succès\"\n}"
+										},
+										{
+											"id": "ca0c822f-d461-4362-98cd-03b4d738b177",
+											"name": "Le id n'existe pas dans la base de données",
+											"originalRequest": {
+												"method": "DELETE",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à supprimer"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Le pokemon id [id] n'existe pas dans la base de données\"\n}"
+										},
+										{
+											"id": "48e34242-1148-46be-91f5-0b194675deff",
+											"name": "Il y a eu une erreur lors de la requête SQL",
+											"originalRequest": {
+												"method": "DELETE",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/:id",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														":id"
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "1",
+															"description": "Id du pokemon à supprimer"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Echec lors de la suppression du pokemon Bulbasaur\"\n}"
+										}
+									]
+								}
+							],
+							"id": "bd5fe3da-0564-42f5-a474-016ca8910a21"
+						},
+						{
+							"name": "liste",
+							"item": [
+								{
+									"name": "Afficher la liste des pokemons",
+									"id": "37adc05e-8449-4913-98cb-5bd72c0f85b4",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/liste?page=1&type=Grass",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												"liste"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1",
+													"description": "Numéro de la page à récupérer"
+												},
+												{
+													"key": "type",
+													"value": "Grass",
+													"description": "Filtrer les pokemons par type"
+												}
+											]
+										},
+										"description": "Récupérer la liste des pokemons avec pagination et filtrage par type"
+									},
+									"response": [
+										{
+											"id": "65938379-f5fb-4297-911c-74965ab9ebf4",
+											"name": "Succès avec la route /api/pokemons/liste?page=2&type=grass",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/liste?page=1&type=Grass",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														"liste"
+													],
+													"query": [
+														{
+															"description": "Numéro de la page à récupérer",
+															"key": "page",
+															"value": "1"
+														},
+														{
+															"description": "Filtrer les pokemons par type",
+															"key": "type",
+															"value": "Grass"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"pokemons\": [\n    {\n      \"id\": 1,\n      \"nom\": \"Bulbasaur\",\n      \"type_primaire\": \"Grass\",\n      \"type_secondaire\": \"Poison\",\n      \"pv\": 45,\n      \"attaque\": 49,\n      \"defense\": 49\n    },\n    {\n      \"id\": 1,\n      \"nom\": \"Bulbasaur\",\n      \"type_primaire\": \"Grass\",\n      \"type_secondaire\": \"Poison\",\n      \"pv\": 45,\n      \"attaque\": 49,\n      \"defense\": 49\n    }\n  ],\n  \"type\": \"Grass\",\n  \"nombrePokemonTotal\": 94,\n  \"page\": 2,\n  \"totalPage\": 4\n}"
+										},
+										{
+											"id": "02016fd5-5b3c-435b-8182-623d5d9734c0",
+											"name": "Erreur lors de la requête SQL",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/pokemons/liste?page=1&type=Grass",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"pokemons",
+														"liste"
+													],
+													"query": [
+														{
+															"description": "Numéro de la page à récupérer",
+															"key": "page",
+															"value": "1"
+														},
+														{
+															"description": "Filtrer les pokemons par type",
+															"key": "type",
+															"value": "Grass"
+														}
+													]
+												}
+											},
+											"status": "Internal Server Error",
+											"code": 500,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"erreur\": \"Echec lors de la récupération de la liste des pokemons\"\n}"
+										}
+									]
+								}
+							],
+							"id": "6e17c694-f8ac-49e5-a0f4-b3b213872e9a"
+						},
+						{
+							"name": "Ajouter un pokemon",
+							"id": "67d9306f-cf15-4fae-a26a-44a7cd85782e",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/pokemons/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"pokemons",
+										""
+									]
+								},
+								"description": "Ajouter un nouveau pokemon à la base de données"
+							},
+							"response": [
+								{
+									"id": "d2148b00-2dfc-465d-8cdb-c3b1b407505e",
+									"name": "Pokemon ajouté avec succès",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												""
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 1,\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}"
+								},
+								{
+									"id": "6e712ef1-8362-4f6e-88aa-230b1e7d184a",
+									"name": "Le format du JSON dans le corps de la requête est invalide",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												""
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"erreur\": \"Le format des données est invalide\",\n  \"champ_manquant\": [\n    \"pv\",\n    \"pv\"\n  ]\n}"
+								},
+								{
+									"id": "d2c6b021-eff6-447e-a7c8-ebf241192989",
+									"name": "Il y a eu une erreur lors de la requête SQL",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"nom\": \"Bulbasaur\",\n  \"type_primaire\": \"Grass\",\n  \"type_secondaire\": \"Poison\",\n  \"pv\": 45,\n  \"attaque\": 49,\n  \"defense\": 49\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/pokemons/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"pokemons",
+												""
+											]
+										}
+									},
+									"status": "Internal Server Error",
+									"code": 500,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"erreur\": \"Echec lors de la création du pokemon Bulbasaur\"\n}"
+								}
+							]
+						}
+					],
+					"id": "eb4e5783-b3de-4039-86e2-b5b748a4c792"
+				}
+			],
+			"id": "5bfca694-73c4-4d84-bde9-a30051fccb66"
+		}
+	],
+	"variable": [
+		{
+			"id": "5a217a70-b298-48c8-8e5a-a75bb9ab831b",
+			"key": "baseUrl",
+			"value": "http://localhost:3030/"
+		}
+	]
+}

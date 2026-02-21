@@ -9,6 +9,7 @@ id = f089d585-c052-4f8b-9784-b2b5c64e6825
 
 [config.relations.collections]
 rootDirectory = postman/collections
+files[] = {"id":"51556889-ed5d5c87-df7a-415c-ac06-f6c28e390056","path":"ex04 - Pokemon API.json","metaData":{"generateCollectionPreferences":"{\"requestNameSource\":\"Fallback\",\"indentCharacter\":\"Space\",\"parametersResolution\":\"Example\",\"folderStrategy\":\"Paths\",\"nestedFolderHierarchy\":false,\"includeAuthInfoInExample\":true,\"enableOptionalParameters\":true,\"keepImplicitHeaders\":false,\"includeDeprecated\":true,\"alwaysInheritAuthentication\":false,\"updateCollectionSync\":true,\"requestParametersResolution\":\"Example\",\"exampleParametersResolution\":\"Example\"}"}}
 
 [config.relations.collections.metaData]
 
